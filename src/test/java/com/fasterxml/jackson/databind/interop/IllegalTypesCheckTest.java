@@ -117,6 +117,13 @@ public class IllegalTypesCheckTest extends BaseMapTest
         _testIllegalType(ComboPooledDataSource.class); // [databind#1931]
     }
 
+    // [databind#2642], [databind#2854] (CVE-2021-20190): JDK-bundled javax.swing gadgets
+    public void testJDKSwingTypes2854() throws Exception
+    {
+        _testIllegalType("javax.swing.JEditorPane");
+        _testIllegalType("javax.swing.JTextPane");
+    }
+
     private void _testIllegalType(Class<?> nasty) throws Exception {
         _testIllegalType(nasty.getName());
     }
